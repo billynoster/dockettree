@@ -531,7 +531,7 @@ export function PricingPage() {
                 : null}
             </p>
             <p className="text-sm text-muted-foreground">
-              Prefer to see it first? Book a walkthrough and we’ll go through your workflow together.
+              Want a guided look first? Book a walkthrough and we’ll review your workflow with you.
             </p>
           </div>
           <div className="flex flex-wrap items-center justify-center gap-2">
