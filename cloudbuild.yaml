@@ -1,3 +1,4 @@
+# Build runs on every push to main via the docket-tree-deploy-main trigger.
 # Cloud Build: build image, push to Artifact Registry, deploy to Cloud Run.
 # Triggered on push to main. The deploy passes only --image so the service's
 # existing env vars and settings (HOST, PUBLIC_URL, SECURE_COOKIES, Firebase,
