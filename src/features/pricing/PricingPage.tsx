@@ -524,9 +524,14 @@ export function PricingPage() {
 
         <section className="mt-10 flex flex-col items-center justify-center gap-3 rounded-2xl border border-border bg-card/70 px-6 py-8 text-center sm:flex-row sm:justify-between sm:text-left">
           <div className="space-y-1">
-            <p className="type-subtitle">{trialCopy.summary}</p>
+            <p className="type-subtitle">
+              {trialCopy.summary}
+              {import.meta.env.DEV
+                ? ' Local/dev without keys uses a mock checkout.'
+                : null}
+            </p>
             <p className="text-sm text-muted-foreground">
-              Prefer a walkthrough? We will show readiness, requests, and review on your workflows.
+              Prefer to see it first? Book a walkthrough and we’ll go through your workflow together.
             </p>
           </div>
           <div className="flex flex-wrap items-center justify-center gap-2">

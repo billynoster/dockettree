@@ -35,9 +35,8 @@ export const pricingHero = {
 
 export const trialCopy = {
   days: 30,
-  summary:
-    'Every paid plan includes a 30-day free trial via Stripe Checkout (Test mode). Local/dev without keys uses a mock checkout.',
-  bookDemoLabel: 'Book a Demo',
+  summary: 'Every paid plan starts with a 30-day free trial.',
+  bookDemoLabel: 'Book a Walkthrough',
   bookDemoHref: 'mailto:sales@dockettree.example?subject=Docket%20Tree%20demo',
 } as const
 
