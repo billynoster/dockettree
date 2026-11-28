@@ -31,6 +31,8 @@ import { track } from '@/lib/analytics'
 import type { BillingInterval, PlanId, PricingPlan } from '@/domain/pricing'
 import { toast } from 'sonner'
 
+const MARKETING_HOME_URL = 'https://dockettree.com'
+
 function useDocumentSeo(title: string, description: string) {
   useEffect(() => {
     const previousTitle = document.title
@@ -436,9 +438,9 @@ export function PricingPage() {
 
       <header className="border-b border-border/80 bg-card/80 backdrop-blur-sm">
         <div className="mx-auto flex h-(--header-height) max-w-6xl items-center justify-between gap-4 px-4 sm:px-6">
-          <Link to="/pricing" className="flex items-center" aria-label="Docket Tree pricing">
+          <a href={MARKETING_HOME_URL} className="flex items-center" aria-label="Docket Tree home">
             <BrandLockupHorizontal className="h-8 sm:h-9" />
-          </Link>
+          </a>
           <nav className="flex items-center gap-2 sm:gap-3" aria-label="Pricing actions">
             {authenticated ? null : (
               <Button asChild variant="ghost" size="sm">
