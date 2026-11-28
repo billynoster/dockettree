@@ -1,0 +1,40 @@
+# Cloud Build: build image, push to Artifact Registry, deploy to Cloud Run.
+# Triggered on push to main. The deploy passes only --image so the service's
+# existing env vars and settings (HOST, PUBLIC_URL, SECURE_COOKIES, Firebase,
+# max instances) are kept from the current revision.
+steps:
+  - id: build
+    name: gcr.io/cloud-builders/docker
+    args:
+      - build
+      - -t
+      - us-central1-docker.pkg.dev/docket-tree-510523/docket-tree/docket-tree:$COMMIT_SHA
+      - -t
+      - us-central1-docker.pkg.dev/docket-tree-510523/docket-tree/docket-tree:latest
+      - .
+
+  - id: push
+    name: gcr.io/cloud-builders/docker
+    args:
+      - push
+      - --all-tags
+      - us-central1-docker.pkg.dev/docket-tree-510523/docket-tree/docket-tree
+
+  - id: deploy
+    name: gcr.io/google.com/cloudsdktool/cloud-sdk
+    entrypoint: gcloud
+    args:
+      - run
+      - deploy
+      - docket-tree
+      - --image=us-central1-docker.pkg.dev/docket-tree-510523/docket-tree/docket-tree:$COMMIT_SHA
+      - --region=us-central1
+      - --project=docket-tree-510523
+      - --platform=managed
+
+images:
+  - us-central1-docker.pkg.dev/docket-tree-510523/docket-tree/docket-tree:$COMMIT_SHA
+  - us-central1-docker.pkg.dev/docket-tree-510523/docket-tree/docket-tree:latest
+
+options:
+  logging: CLOUD_LOGGING_ONLY
